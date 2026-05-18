@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <title>AutoZipper Task Pane</title>
+    <!-- Office JavaScript API -->
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" type="text/javascript"></script>
+    <!-- JSZip Bibliothek zum Erstellen von ZIPs im Browser -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 15px;
+            background-color: #faf9f8;
+            color: #323130;
+        }
+        header {
+            border-bottom: 1px solid #edebe9;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        h1 {
+            font-size: 18px;
+            color: #0078d4;
+            margin: 0;
+        }
+        p {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        #drop-zone {
+            width: 100%;
+            height: 160px;
+            border: 2px dashed #0078d4;
+            border-radius: 6px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            padding: 15px;
+        }
+        #drop-zone.dragover {
+            background-color: #f3f2f1;
+            border-color: #106ebe;
+        }
+        .icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #0078d4;
+        }
+        #status-message {
+            margin-top: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            word-wrap: break-word;
+        }
+        .success { color: #107c41; }
+        .error { color: #a80000; }
+        .info { color: #0078d4; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AutoZipper Add-in</h1>
+    </header>
+    <main>
+        <p>Ziehen Sie einen <strong>Ordner</strong> aus Ihrem Explorer in das Feld, um ihn automatisch zu zippen und an diese E-Mail anzuhängen.</p>
+        
+        <div id="drop-zone">
+            <div class="icon">📁</div>
+            <div><strong>Ordner hier ablegen</strong></div>
+            <div style="font-size: 11px; color: #605e5c; margin-top: 5px;">(Unterstützt ganze Ordnerstrukturen)</div>
+        </div>
+
+        <div id="status-message"></div>
+    </main>
+    <script src="taskpane.js" type="text/javascript"></script>
+</body>
+</html>
